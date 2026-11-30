@@ -73,7 +73,7 @@
     }
 
     /* =====================================================================
-       GOOGLE SIGN-IN AUTH GATE (3D APPLE WALLET CARD STACK)
+       GOOGLE SIGN-IN AUTH GATE (3D CARD STACK + SLIDE TO SIGN IN)
     ===================================================================== */
     .auth-gate {
       position: fixed;
@@ -98,6 +98,7 @@
     }
 
     .auth-stage {
+      --slide-p: 0;
       width: 100%;
       max-width: 380px;
       display: flex;
@@ -123,17 +124,17 @@
       position: absolute;
       inset: 22px 16px -6px;
       border-radius: 30px;
-      background: radial-gradient(circle at 50% 50%, rgba(10, 132, 255, 0.32), rgba(255, 55, 95, 0.16), transparent 72%);
+      background: radial-gradient(circle at 50% 50%, rgba(10, 132, 255, 0.34), rgba(255, 55, 95, 0.16), transparent 72%);
       filter: blur(26px);
-      opacity: 0.72;
+      opacity: calc(0.68 + var(--slide-p) * 0.32);
+      transform: scale(calc(1 + var(--slide-p) * 0.08));
       pointer-events: none;
       transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .card-stack-wrap.fanned .card-stack-glow,
-    .card-stack-wrap:hover .card-stack-glow {
-      opacity: 0.95;
-      transform: scale(1.06);
+    .auth-stage.is-dragging .card-stack-glow,
+    .auth-stage.is-dragging .w-card {
+      transition: none !important;
     }
 
     .w-card {
@@ -147,7 +148,7 @@
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transform-style: preserve-3d;
       will-change: transform, opacity;
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.4s ease;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.4s ease;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -155,30 +156,41 @@
       text-align: left;
     }
 
-    /* Back Card (Blue -> Indigo) */
+    /* Back Card (Blue -> Indigo) synced with --slide-p */
     .w-card-1 {
       top: 0;
       z-index: 1;
       background: linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%);
-      transform: translateY(0px) scale(0.91) rotateX(6deg);
+      transform:
+        translateY(calc(var(--slide-p) * -24px))
+        scale(calc(0.91 + var(--slide-p) * 0.035))
+        rotateZ(calc(var(--slide-p) * -5.2deg))
+        rotateX(calc(6deg + var(--slide-p) * 2deg));
     }
 
-    /* Middle Card (Green -> Emerald) */
+    /* Middle Card (Green -> Emerald) synced with --slide-p */
     .w-card-2 {
       top: 24px;
       z-index: 2;
       background: linear-gradient(135deg, #30D158 0%, #00A86B 100%);
-      transform: translateY(0px) scale(0.955) rotateX(4deg);
+      transform:
+        translateY(calc(var(--slide-p) * -10px))
+        scale(calc(0.955 + var(--slide-p) * 0.022))
+        rotateZ(calc(var(--slide-p) * 3deg))
+        rotateX(calc(4deg + var(--slide-p) * 1deg));
     }
 
-    /* Front Card (Dark Glass + Orange/Coral Accent) */
+    /* Front Card (Dark Glass + Orange/Coral Accent) synced with --slide-p */
     .w-card-3 {
       top: 48px;
       z-index: 3;
       background:
         radial-gradient(110% 100% at 100% 0%, rgba(255, 159, 10, 0.34) 0%, rgba(255, 55, 95, 0.22) 45%, rgba(28, 28, 30, 0) 76%),
         linear-gradient(155deg, #2C2C2E 0%, #161618 100%);
-      transform: translateY(0px) scale(1) rotateX(0deg);
+      transform:
+        translateY(calc(var(--slide-p) * 9px))
+        scale(calc(1 + var(--slide-p) * 0.018))
+        rotateZ(calc(var(--slide-p) * -0.8deg));
     }
 
     /* Subtle metallic shimmer sweep across front card */
@@ -209,36 +221,36 @@
       60%, 100% { left: 135%; opacity: 0; }
     }
 
-    /* Interactive Fan-Out on Hover (PC) or Tap (Mobile) */
-    .card-stack-wrap:hover .w-card-1,
-    .card-stack-wrap.fanned .w-card-1 {
+    /* Tap / Hover Fan-Out when slider is at rest */
+    .auth-stage:not(.is-dragging):not(.slider-done) .card-stack-wrap:hover .w-card-1,
+    .auth-stage:not(.is-dragging):not(.slider-done) .card-stack-wrap.fanned .w-card-1 {
       transform: translateY(-20px) scale(0.94) rotateZ(-4.5deg) rotateX(8deg);
     }
 
-    .card-stack-wrap:hover .w-card-2,
-    .card-stack-wrap.fanned .w-card-2 {
+    .auth-stage:not(.is-dragging):not(.slider-done) .card-stack-wrap:hover .w-card-2,
+    .auth-stage:not(.is-dragging):not(.slider-done) .card-stack-wrap.fanned .w-card-2 {
       transform: translateY(-8px) scale(0.975) rotateZ(2.5deg) rotateX(4deg);
     }
 
-    .card-stack-wrap:hover .w-card-3,
-    .card-stack-wrap.fanned .w-card-3 {
+    .auth-stage:not(.is-dragging):not(.slider-done) .card-stack-wrap:hover .w-card-3,
+    .auth-stage:not(.is-dragging):not(.slider-done) .card-stack-wrap.fanned .w-card-3 {
       transform: translateY(8px) scale(1.015) rotateZ(-0.6deg);
       box-shadow: 0 24px 44px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     /* Unlock Fly-Out Transition */
     .auth-gate.unlocking .w-card-1 {
-      transform: translateY(-96px) scale(0.86) rotateZ(-10deg);
+      transform: translateY(-104px) scale(0.85) rotateZ(-11deg) !important;
       opacity: 0;
     }
 
     .auth-gate.unlocking .w-card-2 {
-      transform: translateY(-72px) scale(0.92) rotateZ(8deg);
+      transform: translateY(-76px) scale(0.91) rotateZ(9deg) !important;
       opacity: 0;
     }
 
     .auth-gate.unlocking .w-card-3 {
-      transform: translateY(-48px) scale(1.05);
+      transform: translateY(-50px) scale(1.05) !important;
       opacity: 0;
     }
 
@@ -327,9 +339,16 @@
       font-size: 11px;
       font-weight: 600;
       color: rgba(255, 255, 255, 0.88);
+      transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
     }
 
-    /* Auth Copy & Rectangular Google Button Container */
+    .auth-stage.slider-done .w-card-lock-pill {
+      background: rgba(48, 209, 88, 0.2);
+      border-color: rgba(48, 209, 88, 0.45);
+      color: var(--green);
+    }
+
+    /* Auth Copy & Slide-to-Sign-In Panel */
     .auth-panel {
       width: 100%;
       background: rgba(28, 28, 30, 0.72);
@@ -361,12 +380,200 @@
       margin-bottom: 20px;
     }
 
+    /* Real Draggable iPhone Slide-to-Sign-in Track */
+    .slide-track-wrap {
+      width: 100%;
+      max-width: 304px;
+      margin: 0 auto 12px;
+    }
+
+    .slide-track {
+      position: relative;
+      width: 100%;
+      height: 58px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      cursor: grab;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .slide-track.dragging {
+      cursor: grabbing;
+      border-color: rgba(10, 132, 255, 0.48);
+    }
+
+    .slide-track.completed {
+      border-color: rgba(48, 209, 88, 0.55);
+      background: rgba(48, 209, 88, 0.14);
+      cursor: default;
+    }
+
+    .slide-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 56px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(10, 132, 255, 0.22), rgba(48, 209, 88, 0.36));
+      opacity: 0;
+      pointer-events: none;
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .slide-track.dragging .slide-fill {
+      transition: none;
+    }
+
+    .slide-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 34px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(255, 255, 255, 0.96) 50%,
+        rgba(255, 255, 255, 0.38) 100%
+      );
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: slideTextShimmer 2.8s linear infinite;
+      transition: opacity 0.2s ease;
+    }
+
+    .slide-track.completed .slide-label {
+      padding-left: 0;
+      padding-right: 36px;
+      background: none;
+      -webkit-text-fill-color: #30D158;
+      color: #30D158;
+      animation: none;
+      opacity: 1 !important;
+    }
+
+    @keyframes slideTextShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .slide-handle {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      display: grid;
+      place-items: center;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .slide-track.dragging .slide-handle {
+      transition: background-color 0.2s ease;
+      box-shadow: 0 6px 20px rgba(10, 132, 255, 0.42);
+    }
+
+    .slide-track.completed .slide-handle {
+      background: var(--green);
+      box-shadow: 0 4px 18px rgba(48, 209, 88, 0.55);
+    }
+
+    .slide-track.nudge .slide-handle {
+      animation: handleNudge 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes handleNudge {
+      0% { transform: translate3d(0, 0, 0); }
+      35% { transform: translate3d(26px, 0, 0); }
+      70% { transform: translate3d(6px, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .slide-handle-check {
+      display: none;
+      color: #FFFFFF;
+    }
+
+    .slide-track.completed .slide-handle-g {
+      display: none;
+    }
+
+    .slide-track.completed .slide-handle-check {
+      display: block;
+    }
+
+    .slide-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-height: 17px;
+      margin-bottom: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .slide-hint.accent {
+      color: var(--blue);
+    }
+
+    /* Graceful Fallback Rectangular Google Button (auto-shown if One Tap is suppressed) */
+    .google-fallback-wrap {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, transform 0.3s ease, margin 0.28s ease;
+      margin-top: 0;
+      pointer-events: none;
+    }
+
+    .google-fallback-wrap.show {
+      max-height: 120px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 10px;
+      margin-bottom: 10px;
+      pointer-events: auto;
+    }
+
     .google-btn-holder {
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 44px;
-      margin-bottom: 10px;
+    }
+
+    .retry-slide-btn {
+      margin-top: 8px;
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .retry-slide-btn:hover {
+      color: var(--text-secondary);
     }
 
     .auth-footnote {
@@ -1819,9 +2026,9 @@
 </head>
 <body>
 
-  <!-- SINGLE-GMAIL SIGN-IN GATE (3D APPLE WALLET CARD STACK) -->
+  <!-- SINGLE-GMAIL SIGN-IN GATE (3D CARD STACK + SLIDE TO SIGN IN) -->
   <div class="auth-gate hidden" id="authGate">
-    <div class="auth-stage">
+    <div class="auth-stage" id="authStage">
       <div class="card-stack-wrap" id="authCardStack" onclick="toggleAuthCardFan()" role="button" tabindex="0" aria-label="Wallet cards preview">
         <div class="card-stack-glow"></div>
 
@@ -1852,9 +2059,9 @@
               <div class="w-card-bal-lbl">Balance Hidden</div>
               <div class="w-card-bal-mask num">₹ ••••••</div>
             </div>
-            <div class="w-card-lock-pill">
+            <div class="w-card-lock-pill" id="cardLockPill">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              Locked
+              <span id="cardLockText">Locked</span>
             </div>
           </div>
         </div>
@@ -1862,8 +2069,34 @@
 
       <div class="auth-panel">
         <h1 class="auth-title">Private Wallet</h1>
-        <p class="auth-desc">Continue with your authorized Google account to unlock your balance and synced records.</p>
-        <div class="google-btn-holder" id="googleSignInBtn"></div>
+        <p class="auth-desc">Slide below to sign in with your authorized Google account and unlock your records.</p>
+
+        <div class="slide-track-wrap">
+          <div class="slide-track" id="slideTrack" role="slider" aria-label="Slide to Sign in with Google" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="slide-fill" id="slideFill"></div>
+            <div class="slide-label" id="slideLabel">slide to sign in</div>
+            <div class="slide-handle" id="slideHandle">
+              <svg class="slide-handle-g" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              <svg class="slide-handle-check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-hint" id="slideHint"></div>
+
+        <!-- Pre-rendered official rectangular Google Sign-In fallback -->
+        <div class="google-fallback-wrap" id="googleFallbackWrap">
+          <div class="google-btn-holder" id="googleSignInBtn"></div>
+          <button type="button" class="retry-slide-btn" onclick="resetAuthSlider()">Reset slider</button>
+        </div>
+
         <div class="auth-footnote">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           Protected by Single-Account &amp; 4-Digit PIN
@@ -2431,16 +2664,20 @@
     }
 
     // =========================================================================
-    // SINGLE-GMAIL AUTHENTICATION GATE (CARD STACK + AUTO ONE TAP)
+    // SINGLE-GMAIL AUTHENTICATION GATE (CARD STACK + SLIDE TO ONE TAP)
     // =========================================================================
     let cardFanTimer = null;
-    let skipAutoOneTapOnce = false;
+    let oneTapFallbackTimer = null;
+    let sliderInitialized = false;
+    let sliderCompleted = false;
+    let gisInitialized = false;
 
     function isAuthEnabled() {
       return Boolean(GOOGLE_CLIENT_ID && ALLOWED_EMAIL);
     }
 
     function toggleAuthCardFan() {
+      if (sliderCompleted) return;
       const stack = document.getElementById("authCardStack");
       if (!stack) return;
       triggerHaptic(12);
@@ -2449,6 +2686,220 @@
       if (isFanned) {
         cardFanTimer = setTimeout(() => stack.classList.remove("fanned"), 1400);
       }
+    }
+
+    function setSlideProgress(p, px, maxTravel) {
+      const stage = document.getElementById("authStage");
+      const handle = document.getElementById("slideHandle");
+      const fill = document.getElementById("slideFill");
+      const label = document.getElementById("slideLabel");
+      const track = document.getElementById("slideTrack");
+      if (!stage || !handle || !fill || !label || !track) return;
+
+      const clamped = Math.max(0, Math.min(1, p));
+      stage.style.setProperty("--slide-p", clamped.toFixed(4));
+      handle.style.transform = `translate3d(${px}px, 0, 0)`;
+      fill.style.width = `${Math.round(52 + px)}px`;
+      fill.style.opacity = clamped > 0.02 ? "1" : "0";
+      label.style.opacity = String(Math.max(0, 1 - clamped * 2.1));
+      track.setAttribute("aria-valuenow", String(Math.round(clamped * 100)));
+    }
+
+    function resetAuthSlider(keepError = false) {
+      clearTimeout(oneTapFallbackTimer);
+      sliderCompleted = false;
+      const stage = document.getElementById("authStage");
+      const track = document.getElementById("slideTrack");
+      const label = document.getElementById("slideLabel");
+      const hint = document.getElementById("slideHint");
+      const lockText = document.getElementById("cardLockText");
+      const fallback = document.getElementById("googleFallbackWrap");
+
+      if (stage) stage.classList.remove("is-dragging", "slider-done");
+      if (track) track.classList.remove("dragging", "completed", "nudge");
+      if (label) label.textContent = "slide to sign in";
+      if (hint) {
+        hint.textContent = "";
+        hint.classList.remove("accent");
+      }
+      if (lockText) lockText.textContent = "Locked";
+      if (fallback) fallback.classList.remove("show");
+      if (!keepError) {
+        const errEl = document.getElementById("authError");
+        if (errEl) errEl.classList.add("hidden");
+      }
+
+      setSlideProgress(0, 0, 1);
+    }
+
+    function showFallbackButton(hintMsg = "Tap below to continue with Google") {
+      clearTimeout(oneTapFallbackTimer);
+      const fallback = document.getElementById("googleFallbackWrap");
+      const hint = document.getElementById("slideHint");
+      if (fallback) fallback.classList.add("show");
+      if (hint) {
+        hint.textContent = hintMsg;
+        hint.classList.add("accent");
+      }
+    }
+
+    function triggerOneTapAfterSlide() {
+      const hint = document.getElementById("slideHint");
+      const label = document.getElementById("slideLabel");
+      const lockText = document.getElementById("cardLockText");
+
+      if (label) label.textContent = "Opening Google...";
+      if (lockText) lockText.textContent = "Verifying";
+      if (hint) {
+        hint.textContent = "Select your Google account from the prompt";
+        hint.classList.add("accent");
+      }
+
+      if (!window.google || !google.accounts || !google.accounts.id || !gisInitialized) {
+        initGoogleButton();
+        setTimeout(() => {
+          if (!authToken && sliderCompleted) {
+            showFallbackButton("Tap below to continue with Google");
+          }
+        }, 700);
+        return;
+      }
+
+      // Safety fallback if browser silently suppresses One Tap or user wants direct button
+      clearTimeout(oneTapFallbackTimer);
+      oneTapFallbackTimer = setTimeout(() => {
+        if (!authToken && sliderCompleted) {
+          showFallbackButton("Prompt didn't appear? Tap below to continue");
+        }
+      }, 2200);
+
+      try {
+        google.accounts.id.prompt((notification) => {
+          if (authToken) return;
+          const notDisplayed = typeof notification.isNotDisplayed === "function" && notification.isNotDisplayed();
+          const skipped = typeof notification.isSkippedMoment === "function" && notification.isSkippedMoment();
+          const dismissed = typeof notification.isDismissedMoment === "function" && notification.isDismissedMoment();
+          const dismissedReason = dismissed && typeof notification.getDismissedReason === "function"
+            ? notification.getDismissedReason()
+            : "";
+
+          if (notDisplayed || skipped || (dismissed && dismissedReason !== "credential_returned")) {
+            if (label) label.textContent = "Ready to sign in";
+            showFallbackButton("Tap below to continue with Google");
+          }
+        });
+      } catch {
+        showFallbackButton("Tap below to continue with Google");
+      }
+    }
+
+    function initAuthSlider() {
+      if (sliderInitialized) return;
+      const track = document.getElementById("slideTrack");
+      const handle = document.getElementById("slideHandle");
+      const stage = document.getElementById("authStage");
+      if (!track || !handle || !stage) return;
+
+      sliderInitialized = true;
+      let dragging = false;
+      let startX = 0;
+      let maxTravel = 0;
+      let currentPx = 0;
+      let moved = false;
+      let thresholdBuzzed = false;
+
+      function measureMaxTravel() {
+        const rect = track.getBoundingClientRect();
+        const hRect = handle.getBoundingClientRect();
+        return Math.max(1, rect.width - hRect.width - 8);
+      }
+
+      track.addEventListener("pointerdown", (e) => {
+        if (sliderCompleted) return;
+        // Start drag when touching handle or left portion of track; otherwise nudge
+        const hRect = handle.getBoundingClientRect();
+        const touchedHandle = e.clientX >= hRect.left - 18 && e.clientX <= hRect.right + 28;
+        if (!touchedHandle) {
+          triggerHaptic(8);
+          track.classList.remove("nudge");
+          void track.offsetWidth;
+          track.classList.add("nudge");
+          const hint = document.getElementById("slideHint");
+          if (hint) {
+            hint.textContent = "Drag the Google button to the right →";
+            hint.classList.remove("accent");
+          }
+          return;
+        }
+
+        e.preventDefault();
+        dragging = true;
+        moved = false;
+        thresholdBuzzed = false;
+        startX = e.clientX;
+        maxTravel = measureMaxTravel();
+        currentPx = 0;
+
+        track.classList.remove("nudge");
+        track.classList.add("dragging");
+        stage.classList.add("is-dragging");
+        try {
+          track.setPointerCapture(e.pointerId);
+        } catch {}
+      });
+
+      track.addEventListener("pointermove", (e) => {
+        if (!dragging || sliderCompleted) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) moved = true;
+        currentPx = Math.max(0, Math.min(maxTravel, dx));
+        const p = currentPx / maxTravel;
+
+        setSlideProgress(p, currentPx, maxTravel);
+
+        if (p >= 0.78 && !thresholdBuzzed) {
+          thresholdBuzzed = true;
+          triggerHaptic(14);
+        } else if (p < 0.72) {
+          thresholdBuzzed = false;
+        }
+      });
+
+      function finishDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove("dragging");
+        stage.classList.remove("is-dragging");
+        try {
+          if (e && e.pointerId !== undefined) track.releasePointerCapture(e.pointerId);
+        } catch {}
+
+        const p = currentPx / maxTravel;
+        if (p >= 0.78) {
+          sliderCompleted = true;
+          stage.classList.add("slider-done");
+          track.classList.add("completed");
+          setSlideProgress(1, maxTravel, maxTravel);
+          triggerHaptic([14, 30, 18]);
+          triggerOneTapAfterSlide();
+        } else {
+          setSlideProgress(0, 0, maxTravel);
+          if (!moved) {
+            triggerHaptic(8);
+            track.classList.remove("nudge");
+            void track.offsetWidth;
+            track.classList.add("nudge");
+            const hint = document.getElementById("slideHint");
+            if (hint) {
+              hint.textContent = "Slide right to sign in →";
+              hint.classList.remove("accent");
+            }
+          }
+        }
+      }
+
+      track.addEventListener("pointerup", finishDrag);
+      track.addEventListener("pointercancel", finishDrag);
     }
 
     function parseJwt(token) {
@@ -2479,6 +2930,9 @@
       gate.classList.remove("hidden", "unlocking");
       document.getElementById("appShell").classList.add("hidden");
 
+      initAuthSlider();
+      resetAuthSlider(Boolean(errorMsg));
+
       const errEl = document.getElementById("authError");
       if (errorMsg) {
         errEl.textContent = errorMsg;
@@ -2501,6 +2955,7 @@
     }
 
     function hideAuthGate(animate = false) {
+      clearTimeout(oneTapFallbackTimer);
       const gate = document.getElementById("authGate");
       const shell = document.getElementById("appShell");
 
@@ -2515,6 +2970,7 @@
         setTimeout(() => {
           gate.classList.add("hidden");
           gate.classList.remove("unlocking");
+          resetAuthSlider();
         }, 420);
       } else {
         gate.classList.add("hidden");
@@ -2536,27 +2992,24 @@
         cancel_on_tap_outside: true,
         use_fedcm_for_prompt: true
       });
-      const holder = document.getElementById("googleSignInBtn");
-      holder.innerHTML = "";
-      google.accounts.id.renderButton(holder, {
-        theme: "filled_black",
-        size: "large",
-        shape: "rectangular",
-        text: "continue_with",
-        width: 280
-      });
+      gisInitialized = true;
 
-      // Trigger Auto One Tap unless user just explicitly signed out
-      if (!skipAutoOneTapOnce) {
-        try {
-          google.accounts.id.prompt();
-        } catch {}
-      } else {
-        skipAutoOneTapOnce = false;
+      // Pre-render clean rectangular Google Sign-In button as graceful fallback
+      const holder = document.getElementById("googleSignInBtn");
+      if (holder) {
+        holder.innerHTML = "";
+        google.accounts.id.renderButton(holder, {
+          theme: "filled_black",
+          size: "large",
+          shape: "rectangular",
+          text: "continue_with",
+          width: 280
+        });
       }
     }
 
     function handleGoogleCredential(response) {
+      clearTimeout(oneTapFallbackTimer);
       const token = response && response.credential;
       const payload = parseJwt(token);
 
@@ -2580,13 +3033,12 @@
 
     function signOutGoogle() {
       triggerHaptic(14);
-      skipAutoOneTapOnce = true;
       localStorage.removeItem(AUTH_TOKEN_KEY);
       authToken = "";
       if (window.google && google.accounts && google.accounts.id) {
         google.accounts.id.disableAutoSelect();
       }
-      showAuthGate("Signed out. Continue with your authorized Gmail to unlock.", false);
+      showAuthGate("Signed out. Slide to sign in with your authorized Gmail.", false);
     }
 
     // =========================================================================
