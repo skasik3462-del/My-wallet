@@ -73,65 +73,308 @@
     }
 
     /* =====================================================================
-       GOOGLE SIGN-IN AUTH GATE (SINGLE GMAIL LOCK)
+       GOOGLE SIGN-IN AUTH GATE (3D APPLE WALLET CARD STACK)
     ===================================================================== */
     .auth-gate {
       position: fixed;
       inset: 0;
       z-index: 120;
       background:
-        radial-gradient(90% 55% at 50% 0%, rgba(10, 132, 255, 0.2) 0%, rgba(0, 0, 0, 0) 65%),
+        radial-gradient(85% 48% at 50% 18%, rgba(10, 132, 255, 0.18) 0%, rgba(94, 92, 230, 0.08) 38%, rgba(0, 0, 0, 0) 72%),
+        radial-gradient(65% 40% at 50% 85%, rgba(48, 209, 88, 0.08) 0%, rgba(0, 0, 0, 0) 70%),
         #000000;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: calc(24px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
+      overflow-y: auto;
+      opacity: 1;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .auth-card {
+    .auth-gate.unlocking {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .auth-stage {
       width: 100%;
       max-width: 380px;
-      background: rgba(28, 28, 30, 0.88);
-      border: 0.5px solid var(--border-strong);
-      border-radius: 28px;
-      padding: 32px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
     }
 
-    .auth-icon {
-      width: 66px;
-      height: 66px;
-      border-radius: 20px;
-      margin: 0 auto 18px;
-      background: linear-gradient(145deg, rgba(10, 132, 255, 0.22), rgba(94, 92, 230, 0.22));
-      border: 0.5px solid rgba(10, 132, 255, 0.35);
-      display: grid;
-      place-items: center;
-      color: var(--blue);
+    /* 3D Card Stack Stage */
+    .card-stack-wrap {
+      position: relative;
+      width: 288px;
+      height: 212px;
+      margin: 4px auto 26px;
+      perspective: 1100px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .card-stack-glow {
+      position: absolute;
+      inset: 22px 16px -6px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 50%, rgba(10, 132, 255, 0.32), rgba(255, 55, 95, 0.16), transparent 72%);
+      filter: blur(26px);
+      opacity: 0.72;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-stack-wrap.fanned .card-stack-glow,
+    .card-stack-wrap:hover .card-stack-glow {
+      opacity: 0.95;
+      transform: scale(1.06);
+    }
+
+    .w-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 158px;
+      border-radius: 22px;
+      padding: 16px 18px;
+      border: 0.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    /* Back Card (Blue -> Indigo) */
+    .w-card-1 {
+      top: 0;
+      z-index: 1;
+      background: linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%);
+      transform: translateY(0px) scale(0.91) rotateX(6deg);
+    }
+
+    /* Middle Card (Green -> Emerald) */
+    .w-card-2 {
+      top: 24px;
+      z-index: 2;
+      background: linear-gradient(135deg, #30D158 0%, #00A86B 100%);
+      transform: translateY(0px) scale(0.955) rotateX(4deg);
+    }
+
+    /* Front Card (Dark Glass + Orange/Coral Accent) */
+    .w-card-3 {
+      top: 48px;
+      z-index: 3;
+      background:
+        radial-gradient(110% 100% at 100% 0%, rgba(255, 159, 10, 0.34) 0%, rgba(255, 55, 95, 0.22) 45%, rgba(28, 28, 30, 0) 76%),
+        linear-gradient(155deg, #2C2C2E 0%, #161618 100%);
+      transform: translateY(0px) scale(1) rotateX(0deg);
+    }
+
+    /* Subtle metallic shimmer sweep across front card */
+    .w-card-3::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -65%;
+      width: 55%;
+      height: 180%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 35%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.03) 65%,
+        transparent 100%
+      );
+      transform: rotate(12deg);
+      animation: cardShimmer 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cardShimmer {
+      0%, 15% { left: -70%; opacity: 0; }
+      25% { opacity: 1; }
+      55% { left: 135%; opacity: 1; }
+      60%, 100% { left: 135%; opacity: 0; }
+    }
+
+    /* Interactive Fan-Out on Hover (PC) or Tap (Mobile) */
+    .card-stack-wrap:hover .w-card-1,
+    .card-stack-wrap.fanned .w-card-1 {
+      transform: translateY(-20px) scale(0.94) rotateZ(-4.5deg) rotateX(8deg);
+    }
+
+    .card-stack-wrap:hover .w-card-2,
+    .card-stack-wrap.fanned .w-card-2 {
+      transform: translateY(-8px) scale(0.975) rotateZ(2.5deg) rotateX(4deg);
+    }
+
+    .card-stack-wrap:hover .w-card-3,
+    .card-stack-wrap.fanned .w-card-3 {
+      transform: translateY(8px) scale(1.015) rotateZ(-0.6deg);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    /* Unlock Fly-Out Transition */
+    .auth-gate.unlocking .w-card-1 {
+      transform: translateY(-96px) scale(0.86) rotateZ(-10deg);
+      opacity: 0;
+    }
+
+    .auth-gate.unlocking .w-card-2 {
+      transform: translateY(-72px) scale(0.92) rotateZ(8deg);
+      opacity: 0;
+    }
+
+    .auth-gate.unlocking .w-card-3 {
+      transform: translateY(-48px) scale(1.05);
+      opacity: 0;
+    }
+
+    /* Error Shake */
+    .card-stack-wrap.error-shake {
+      animation: pinShake 0.42s ease;
+    }
+
+    .w-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .w-card-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .w-card-chip {
+      width: 30px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(255, 232, 178, 0.92), rgba(212, 168, 86, 0.88));
+      border: 0.5px solid rgba(255, 255, 255, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .w-card-chip::before {
+      content: "";
+      position: absolute;
+      inset: 5px 0;
+      border-top: 0.5px solid rgba(0, 0, 0, 0.25);
+      border-bottom: 0.5px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .w-card-chip::after {
+      content: "";
+      position: absolute;
+      inset: 0 9px;
+      border-left: 0.5px solid rgba(0, 0, 0, 0.25);
+      border-right: 0.5px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .w-card-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .w-card-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .w-card-bal-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.52);
+      margin-bottom: 2px;
+    }
+
+    .w-card-bal-mask {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+    }
+
+    .w-card-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 0.5px solid rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Auth Copy & Rectangular Google Button Container */
+    .auth-panel {
+      width: 100%;
+      background: rgba(28, 28, 30, 0.72);
+      border: 0.5px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 24px 20px 22px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .auth-gate.unlocking .auth-panel {
+      transform: translateY(20px) scale(0.96);
+      opacity: 0;
     }
 
     .auth-title {
       font-size: 24px;
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .auth-desc {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-secondary);
       line-height: 1.45;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .google-btn-holder {
       display: flex;
       justify-content: center;
+      align-items: center;
       min-height: 44px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .auth-footnote {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .auth-error {
@@ -1576,16 +1819,57 @@
 </head>
 <body>
 
-  <!-- SINGLE-GMAIL SIGN-IN GATE -->
+  <!-- SINGLE-GMAIL SIGN-IN GATE (3D APPLE WALLET CARD STACK) -->
   <div class="auth-gate hidden" id="authGate">
-    <div class="auth-card">
-      <div class="auth-icon">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <div class="auth-stage">
+      <div class="card-stack-wrap" id="authCardStack" onclick="toggleAuthCardFan()" role="button" tabindex="0" aria-label="Wallet cards preview">
+        <div class="card-stack-glow"></div>
+
+        <div class="w-card w-card-1">
+          <div class="w-card-top">
+            <span class="w-card-tag">Cloud Sync</span>
+            <span class="w-card-tag" style="opacity:0.75;">Google Sheets</span>
+          </div>
+        </div>
+
+        <div class="w-card w-card-2">
+          <div class="w-card-top">
+            <span class="w-card-tag">Income &amp; Loans</span>
+            <span class="w-card-tag" style="opacity:0.75;">PIN Protected</span>
+          </div>
+        </div>
+
+        <div class="w-card w-card-3">
+          <div class="w-card-top">
+            <span class="w-card-tag">Private Wallet</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <div class="w-card-mid">
+            <div class="w-card-chip"></div>
+          </div>
+          <div class="w-card-bottom">
+            <div>
+              <div class="w-card-bal-lbl">Balance Hidden</div>
+              <div class="w-card-bal-mask num">₹ ••••••</div>
+            </div>
+            <div class="w-card-lock-pill">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Locked
+            </div>
+          </div>
+        </div>
       </div>
-      <h1 class="auth-title">Private Wallet</h1>
-      <p class="auth-desc">Sign in with your authorized Google account to access your wallet and synced records.</p>
-      <div class="google-btn-holder" id="googleSignInBtn"></div>
-      <div class="auth-error hidden" id="authError"></div>
+
+      <div class="auth-panel">
+        <h1 class="auth-title">Private Wallet</h1>
+        <p class="auth-desc">Continue with your authorized Google account to unlock your balance and synced records.</p>
+        <div class="google-btn-holder" id="googleSignInBtn"></div>
+        <div class="auth-footnote">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Protected by Single-Account &amp; 4-Digit PIN
+        </div>
+        <div class="auth-error hidden" id="authError"></div>
+      </div>
     </div>
   </div>
 
@@ -2138,10 +2422,33 @@
     }
 
     // =========================================================================
-    // SINGLE-GMAIL AUTHENTICATION GATE
+    // HAPTICS HELPER (ANDROID / SUPPORTED MOBILE BROWSERS)
     // =========================================================================
+    function triggerHaptic(pattern = 12) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch {}
+    }
+
+    // =========================================================================
+    // SINGLE-GMAIL AUTHENTICATION GATE (CARD STACK + AUTO ONE TAP)
+    // =========================================================================
+    let cardFanTimer = null;
+    let skipAutoOneTapOnce = false;
+
     function isAuthEnabled() {
       return Boolean(GOOGLE_CLIENT_ID && ALLOWED_EMAIL);
+    }
+
+    function toggleAuthCardFan() {
+      const stack = document.getElementById("authCardStack");
+      if (!stack) return;
+      triggerHaptic(12);
+      const isFanned = stack.classList.toggle("fanned");
+      clearTimeout(cardFanTimer);
+      if (isFanned) {
+        cardFanTimer = setTimeout(() => stack.classList.remove("fanned"), 1400);
+      }
     }
 
     function parseJwt(token) {
@@ -2167,9 +2474,11 @@
       return payload.email_verified === true;
     }
 
-    function showAuthGate(errorMsg = "") {
-      document.getElementById("authGate").classList.remove("hidden");
+    function showAuthGate(errorMsg = "", isDeniedError = false) {
+      const gate = document.getElementById("authGate");
+      gate.classList.remove("hidden", "unlocking");
       document.getElementById("appShell").classList.add("hidden");
+
       const errEl = document.getElementById("authError");
       if (errorMsg) {
         errEl.textContent = errorMsg;
@@ -2177,14 +2486,40 @@
       } else {
         errEl.classList.add("hidden");
       }
+
+      if (isDeniedError) {
+        triggerHaptic([30, 50, 30]);
+        const stack = document.getElementById("authCardStack");
+        if (stack) {
+          stack.classList.remove("error-shake");
+          void stack.offsetWidth;
+          stack.classList.add("error-shake");
+        }
+      }
+
       initGoogleButton();
     }
 
-    function hideAuthGate() {
-      document.getElementById("authGate").classList.add("hidden");
-      document.getElementById("appShell").classList.remove("hidden");
+    function hideAuthGate(animate = false) {
+      const gate = document.getElementById("authGate");
+      const shell = document.getElementById("appShell");
+
       if (isAuthEnabled()) {
         document.getElementById("signOutBtn").classList.remove("hidden");
+      }
+
+      if (animate && !gate.classList.contains("hidden")) {
+        triggerHaptic([14, 38, 22]);
+        gate.classList.add("unlocking");
+        shell.classList.remove("hidden");
+        setTimeout(() => {
+          gate.classList.add("hidden");
+          gate.classList.remove("unlocking");
+        }, 420);
+      } else {
+        gate.classList.add("hidden");
+        gate.classList.remove("unlocking");
+        shell.classList.remove("hidden");
       }
     }
 
@@ -2198,17 +2533,27 @@
         client_id: GOOGLE_CLIENT_ID,
         callback: handleGoogleCredential,
         auto_select: false,
-        cancel_on_tap_outside: false
+        cancel_on_tap_outside: true,
+        use_fedcm_for_prompt: true
       });
       const holder = document.getElementById("googleSignInBtn");
       holder.innerHTML = "";
       google.accounts.id.renderButton(holder, {
         theme: "filled_black",
         size: "large",
-        shape: "pill",
-        text: "signin_with",
+        shape: "rectangular",
+        text: "continue_with",
         width: 280
       });
+
+      // Trigger Auto One Tap unless user just explicitly signed out
+      if (!skipAutoOneTapOnce) {
+        try {
+          google.accounts.id.prompt();
+        } catch {}
+      } else {
+        skipAutoOneTapOnce = false;
+      }
     }
 
     function handleGoogleCredential(response) {
@@ -2216,30 +2561,32 @@
       const payload = parseJwt(token);
 
       if (!payload || !payload.email) {
-        showAuthGate("Could not verify Google account. Please try again.");
+        showAuthGate("Could not verify Google account. Please try again.", true);
         return;
       }
 
       if (payload.email.toLowerCase() !== ALLOWED_EMAIL.toLowerCase()) {
         localStorage.removeItem(AUTH_TOKEN_KEY);
         authToken = "";
-        showAuthGate(`Access Denied. "${payload.email}" is not authorized to view this Wallet.`);
+        showAuthGate(`Access Denied. "${payload.email}" is not authorized to view this Wallet.`, true);
         return;
       }
 
       authToken = token;
       localStorage.setItem(AUTH_TOKEN_KEY, token);
-      hideAuthGate();
       bootAuthenticatedApp();
+      hideAuthGate(true);
     }
 
     function signOutGoogle() {
+      triggerHaptic(14);
+      skipAutoOneTapOnce = true;
       localStorage.removeItem(AUTH_TOKEN_KEY);
       authToken = "";
       if (window.google && google.accounts && google.accounts.id) {
         google.accounts.id.disableAutoSelect();
       }
-      showAuthGate("Signed out. Sign in with your authorized Gmail to continue.");
+      showAuthGate("Signed out. Continue with your authorized Gmail to unlock.", false);
     }
 
     // =========================================================================
@@ -2288,6 +2635,7 @@
     }
 
     function triggerPinError(message) {
+      triggerHaptic([25, 45, 25]);
       const dotsWrap = document.getElementById("pinDots");
       const sub = document.getElementById("pinSub");
       sub.textContent = message;
@@ -2304,6 +2652,7 @@
 
     async function pinPress(digit) {
       if (pinBuffer.length >= 4) return;
+      triggerHaptic(10);
       pinBuffer += digit;
       document.getElementById("pinSub").classList.remove("error");
       updatePinDots();
@@ -3121,6 +3470,7 @@
           showToast("Saved & syncing to sheet", false);
         }
 
+        triggerHaptic(18);
         saveLocal(true);
         renderAll();
         closeEntryModal();
@@ -3266,6 +3616,7 @@
           status: isNowSettled ? "settled" : "active"
         };
 
+        triggerHaptic([14, 30, 18]);
         saveLocal(true);
         renderAll();
         closeSettleModal();
