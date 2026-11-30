@@ -1340,6 +1340,467 @@
       color: var(--text-secondary);
     }
 
+    /* =====================================================================
+       OVERVIEW MONTHLY BANNER & REPORTS TAB (MONTH / YEAR / CUSTOM DATE)
+    ===================================================================== */
+    .ov-month-strip {
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .ov-month-strip:active {
+      background: var(--surface-2);
+    }
+
+    .ov-month-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .ov-month-title {
+      font-size: 11.5px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .ov-month-nums {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+
+    .ov-month-nums span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ov-month-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .segmented-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface-1);
+      padding: 3px;
+      border-radius: 13px;
+      border: 0.5px solid var(--border);
+      margin-bottom: 13px;
+    }
+
+    .period-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+
+    .period-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 0.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .period-arrow:active {
+      transform: scale(0.93);
+      background: var(--surface-3);
+    }
+
+    .period-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .period-label-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .period-label-btn:active {
+      background: var(--surface-2);
+    }
+
+    .period-today-chip {
+      border: none;
+      background: rgba(10, 132, 255, 0.16);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 650;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .period-today-chip:active {
+      opacity: 0.75;
+    }
+
+    .custom-range-card {
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .custom-preset-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      margin-top: 11px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .custom-preset-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .preset-chip {
+      border: 0.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .preset-chip.active {
+      background: rgba(10, 132, 255, 0.2);
+      border-color: rgba(10, 132, 255, 0.45);
+      color: var(--blue);
+    }
+
+    .custom-range-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--orange);
+    }
+
+    /* Report Hero Summary Card */
+    .report-hero {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px;
+      background:
+        radial-gradient(120% 100% at 100% 0%, rgba(48, 209, 88, 0.18) 0%, rgba(48, 209, 88, 0) 56%),
+        radial-gradient(100% 90% at 0% 100%, rgba(10, 132, 255, 0.2) 0%, rgba(10, 132, 255, 0) 58%),
+        linear-gradient(160deg, #222226 0%, #151517 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .report-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .report-period-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .report-count-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 0.5px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .report-net-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+    }
+
+    .report-net-val {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .report-net-val.pos { color: var(--green); }
+    .report-net-val.neg { color: var(--red); }
+
+    .report-net-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .ratio-wrap {
+      margin-top: 14px;
+    }
+
+    .ratio-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .ratio-seg-in {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .ratio-seg-ex {
+      height: 100%;
+      background: var(--red);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .ratio-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Category Breakdown Card */
+    .report-card {
+      background: var(--surface-1);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+
+    .report-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .report-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mini-seg {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 2px;
+      border-radius: 9px;
+      border: 0.5px solid var(--border);
+    }
+
+    .mini-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .mini-seg-btn.active {
+      background: var(--surface-3);
+      color: var(--text-primary);
+    }
+
+    .cat-bar-row {
+      margin-bottom: 13px;
+    }
+
+    .cat-bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-bar-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .cat-bar-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cat-bar-count {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+    }
+
+    .cat-bar-val {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .cat-bar-pct {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-left: 5px;
+    }
+
+    .cat-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Year Month-by-Month List */
+    .year-month-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 15px;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.15s ease;
+    }
+
+    .year-month-row:active {
+      background: var(--surface-2);
+    }
+
+    .year-month-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 15px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: var(--border);
+    }
+
+    .ym-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ym-name {
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .ym-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ym-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ym-net {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
     /* Floating iOS 18 Dock */
     .dock-wrapper {
       position: fixed;
@@ -1359,7 +1820,7 @@
       flex: 1;
       pointer-events: auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--glass-bg);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
@@ -1373,16 +1834,24 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 8px 4px;
+      padding: 8px 2px;
       border-radius: 999px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       cursor: pointer;
       position: relative;
+      min-width: 0;
+    }
+
+    .dock-tab span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .dock-tab.active {
@@ -1392,8 +1861,8 @@
 
     .dock-badge {
       position: absolute;
-      top: 5px;
-      right: 22%;
+      top: 4px;
+      right: 16%;
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
@@ -2193,6 +2662,20 @@
           </button>
         </div>
 
+        <div class="ov-month-strip" id="ovMonthStrip" onclick="openCurrentMonthReport()">
+          <div class="ov-month-left">
+            <span class="ov-month-title" id="ovMonthLabel">This Month</span>
+            <div class="ov-month-nums num">
+              <span style="color: var(--green);">+ <strong id="ovMonthIncome">₹0</strong></span>
+              <span style="color: var(--red);">- <strong id="ovMonthExpense">₹0</strong></span>
+            </div>
+          </div>
+          <div class="ov-month-cta">
+            Report
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+        </div>
+
         <div class="loan-overview-card hidden" id="overviewLoansCard" onclick="switchTab('loans')">
           <div class="loan-ov-pair">
             <div class="loan-ov-item">
@@ -2261,23 +2744,181 @@
 
         <div id="loansList"></div>
       </section>
+
+      <!-- REPORT TAB (MONTH / YEAR / CUSTOM DATE RANGE) -->
+      <section class="tab-panel" id="panel-report">
+        <div class="segmented-4" id="reportModeSegmented">
+          <button class="seg-btn active" data-mode="month" onclick="setReportMode('month')">Month</button>
+          <button class="seg-btn" data-mode="year" onclick="setReportMode('year')">Year</button>
+          <button class="seg-btn" data-mode="custom" onclick="setReportMode('custom')">Custom</button>
+          <button class="seg-btn" data-mode="all" onclick="setReportMode('all')">All</button>
+        </div>
+
+        <!-- Month Selector -->
+        <div class="period-nav-bar" id="reportMonthBar">
+          <button type="button" class="period-arrow" onclick="shiftReportMonth(-1)" aria-label="Previous Month">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="period-center">
+            <button type="button" class="period-label-btn" onclick="openNativeMonthPicker()">
+              <span id="reportMonthLabel">December 2026</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(235,235,245,0.55)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="month" id="reportMonthPicker" onchange="onNativeMonthChange(this.value)" style="position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;" aria-label="Pick Month" />
+            </button>
+            <button type="button" class="period-today-chip hidden" id="reportMonthTodayBtn" onclick="resetReportToCurrentMonth()">Today</button>
+          </div>
+          <button type="button" class="period-arrow" onclick="shiftReportMonth(1)" aria-label="Next Month">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Year Selector -->
+        <div class="period-nav-bar hidden" id="reportYearBar">
+          <button type="button" class="period-arrow" onclick="shiftReportYear(-1)" aria-label="Previous Year">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="period-center">
+            <span class="period-label-btn" style="cursor:default;" id="reportYearLabel">2026</span>
+            <button type="button" class="period-today-chip hidden" id="reportYearTodayBtn" onclick="resetReportToCurrentYear()">This Year</button>
+          </div>
+          <button type="button" class="period-arrow" onclick="shiftReportYear(1)" aria-label="Next Year">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Custom Date-to-Date Selector -->
+        <div class="custom-range-card hidden" id="reportCustomBar">
+          <div class="two-col">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="reportFromDate">From Date</label>
+              <input type="date" id="reportFromDate" class="field-input" onchange="onCustomRangeChange()" />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="reportToDate">To Date</label>
+              <input type="date" id="reportToDate" class="field-input" onchange="onCustomRangeChange()" />
+            </div>
+          </div>
+          <div class="custom-preset-row" id="customPresetRow">
+            <button type="button" class="preset-chip" data-preset="7d" onclick="applyCustomPreset('7d')">Last 7 Days</button>
+            <button type="button" class="preset-chip" data-preset="30d" onclick="applyCustomPreset('30d')">Last 30 Days</button>
+            <button type="button" class="preset-chip" data-preset="thisMonth" onclick="applyCustomPreset('thisMonth')">This Month</button>
+            <button type="button" class="preset-chip" data-preset="lastMonth" onclick="applyCustomPreset('lastMonth')">Last Month</button>
+            <button type="button" class="preset-chip" data-preset="thisYear" onclick="applyCustomPreset('thisYear')">This Year</button>
+          </div>
+          <div class="custom-range-note hidden" id="customRangeNote"></div>
+        </div>
+
+        <!-- Period Summary Card -->
+        <div class="report-hero">
+          <div class="report-hero-top">
+            <span class="report-period-tag" id="reportSummaryTitle">December 2026</span>
+            <span class="report-count-pill" id="reportEntryCount">0 entries</span>
+          </div>
+          <div class="report-net-label">Net Savings (Income − Expense)</div>
+          <div class="report-net-val num" id="reportNetVal">₹0</div>
+          <div class="report-net-sub" id="reportNetSub">No income or expense in this period</div>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-head">
+                <span class="metric-dot" style="background: var(--green);"></span>
+                Total Income
+              </div>
+              <div class="metric-val num" id="reportIncome">₹0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-head">
+                <span class="metric-dot" style="background: var(--red);"></span>
+                Total Expense
+              </div>
+              <div class="metric-val num" id="reportExpense">₹0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-head">
+                <span class="metric-dot" style="background: var(--orange);"></span>
+                Lent (Period)
+              </div>
+              <div class="metric-val num" id="reportLent">₹0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-head">
+                <span class="metric-dot" style="background: var(--purple);"></span>
+                Borrowed (Period)
+              </div>
+              <div class="metric-val num" id="reportBorrowed">₹0</div>
+            </div>
+          </div>
+
+          <div class="ratio-wrap" id="reportRatioWrap">
+            <div class="ratio-bar">
+              <div class="ratio-seg-in" id="reportRatioIn" style="width: 50%;"></div>
+              <div class="ratio-seg-ex" id="reportRatioEx" style="width: 50%;"></div>
+            </div>
+            <div class="ratio-legend num">
+              <span id="reportRatioInLbl">Income 0%</span>
+              <span id="reportRatioExLbl">Expense 0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Year Month-by-Month Breakdown (Only visible in Year mode) -->
+        <div class="hidden" id="reportYearMonthsSection">
+          <div class="section-head">
+            <span class="section-title">Month-by-Month</span>
+            <span style="font-size:11.5px; color:var(--text-tertiary);">Tap a month to open</span>
+          </div>
+          <div id="reportYearMonthsList"></div>
+        </div>
+
+        <!-- Category / Source Breakdown -->
+        <div class="report-card" id="reportBreakdownCard">
+          <div class="report-card-head">
+            <span class="report-card-title" id="reportBreakdownTitle">Expense Breakdown</span>
+            <div class="mini-seg" id="reportBreakdownSeg">
+              <button type="button" class="mini-seg-btn active" data-btype="expense" onclick="setReportBreakdownType('expense')">Expense</button>
+              <button type="button" class="mini-seg-btn" data-btype="income" onclick="setReportBreakdownType('income')">Income</button>
+            </div>
+          </div>
+          <div id="reportBreakdownList"></div>
+        </div>
+
+        <!-- Filtered Period Transactions -->
+        <div class="section-head">
+          <span class="section-title">Period Entries</span>
+          <span style="font-size:12px; color:var(--text-tertiary);" id="reportListSub">0 shown</span>
+        </div>
+
+        <div class="chip-row" id="reportTypeChips">
+          <button class="filter-chip active" data-rfilter="all" onclick="setReportTypeFilter('all')">All</button>
+          <button class="filter-chip" data-rfilter="expense" onclick="setReportTypeFilter('expense')">Expense</button>
+          <button class="filter-chip" data-rfilter="income" onclick="setReportTypeFilter('income')">Income</button>
+          <button class="filter-chip" data-rfilter="lent" onclick="setReportTypeFilter('lent')">Lent</button>
+          <button class="filter-chip" data-rfilter="borrowed" onclick="setReportTypeFilter('borrowed')">Borrowed</button>
+        </div>
+
+        <div id="reportEntriesList"></div>
+      </section>
     </main>
 
     <!-- Floating iOS 18 Dock -->
     <nav class="dock-wrapper" aria-label="Main Navigation">
       <div class="glass-dock">
         <button class="dock-tab active" data-tab="overview" onclick="switchTab('overview')">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          <span>Overview</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Wallet</span>
         </button>
         <button class="dock-tab" data-tab="transactions" onclick="switchTab('transactions')">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          <span>Transactions</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>History</span>
         </button>
         <button class="dock-tab" data-tab="loans" onclick="switchTab('loans')">
           <span class="dock-badge" id="loansDockBadge">0</span>
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
           <span>Loans</span>
+        </button>
+        <button class="dock-tab" data-tab="report" onclick="switchTab('report')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Report</span>
         </button>
       </div>
 
@@ -2495,6 +3136,17 @@
     let modalType = "expense";
     let selectedCategory = "Food";
     let editingId = null;
+
+    // Report Tab State (Month / Year / Custom / All)
+    const _initNow = new Date();
+    let reportMode = "month"; // "month" | "year" | "custom" | "all"
+    let reportYear = _initNow.getFullYear();
+    let reportMonth = _initNow.getMonth(); // 0-11
+    let reportFromDate = `${_initNow.getFullYear()}-${String(_initNow.getMonth() + 1).padStart(2, "0")}-01`;
+    let reportToDate = `${_initNow.getFullYear()}-${String(_initNow.getMonth() + 1).padStart(2, "0")}-${String(_initNow.getDate()).padStart(2, "0")}`;
+    let reportPreset = "thisMonth";
+    let reportBreakdownType = "expense"; // "expense" | "income"
+    let reportTypeFilter = "all";
 
     // Settle Modal State
     let settlingLoanId = null;
@@ -3507,6 +4159,24 @@
       document.getElementById("statLent").textContent = formatINR(s.activeLent);
       document.getElementById("statBorrowed").textContent = formatINR(s.activeBorrowed);
 
+      // Update Current Month quick strip on Overview
+      const nowDt = new Date();
+      const curYm = `${nowDt.getFullYear()}-${String(nowDt.getMonth() + 1).padStart(2, "0")}`;
+      let curMonthInc = 0;
+      let curMonthExp = 0;
+      for (const e of entries) {
+        if (typeof e.date === "string" && e.date.startsWith(curYm)) {
+          if (e.type === "income") curMonthInc += Number(e.amount) || 0;
+          else if (e.type === "expense") curMonthExp += Number(e.amount) || 0;
+        }
+      }
+      const mLabelEl = document.getElementById("ovMonthLabel");
+      if (mLabelEl) {
+        mLabelEl.textContent = nowDt.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+        document.getElementById("ovMonthIncome").textContent = formatINR(round2(curMonthInc));
+        document.getElementById("ovMonthExpense").textContent = formatINR(round2(curMonthExp));
+      }
+
       const totalActiveLoans = s.lentCount + s.borrowedCount;
       const ovCard = document.getElementById("overviewLoansCard");
       if (totalActiveLoans > 0) {
@@ -3670,10 +4340,475 @@
       }).join("");
     }
 
+    // =========================================================================
+    // REPORT TAB LOGIC (MONTH / YEAR / CUSTOM DATE-TO-DATE / ALL TIME)
+    // =========================================================================
+    const REPORT_BAR_COLORS = [
+      "#0A84FF", "#FF9F0A", "#30D158", "#BF5AF2",
+      "#FF453A", "#5E5CE6", "#64D2FF", "#FF375F"
+    ];
+
+    function formatShortDate(dateStr) {
+      if (!dateStr) return "";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      if (!y || !m || !d) return dateStr;
+      return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function openCurrentMonthReport() {
+      const now = new Date();
+      reportMode = "month";
+      reportYear = now.getFullYear();
+      reportMonth = now.getMonth();
+      syncReportControlsUI();
+      renderReport();
+      switchTab("report");
+    }
+
+    function setReportMode(mode) {
+      triggerHaptic(8);
+      reportMode = mode;
+      syncReportControlsUI();
+      renderReport();
+    }
+
+    function shiftReportMonth(delta) {
+      triggerHaptic(8);
+      const dt = new Date(reportYear, reportMonth + delta, 1);
+      reportYear = dt.getFullYear();
+      reportMonth = dt.getMonth();
+      syncReportControlsUI();
+      renderReport();
+    }
+
+    function resetReportToCurrentMonth() {
+      triggerHaptic(8);
+      const now = new Date();
+      reportYear = now.getFullYear();
+      reportMonth = now.getMonth();
+      syncReportControlsUI();
+      renderReport();
+    }
+
+    function openNativeMonthPicker() {
+      const picker = document.getElementById("reportMonthPicker");
+      if (picker && typeof picker.showPicker === "function") {
+        try { picker.showPicker(); } catch {}
+      }
+    }
+
+    function onNativeMonthChange(val) {
+      if (!val || !/^\d{4}-\d{2}$/.test(val)) return;
+      const [y, m] = val.split("-").map(Number);
+      reportYear = y;
+      reportMonth = m - 1;
+      syncReportControlsUI();
+      renderReport();
+    }
+
+    function shiftReportYear(delta) {
+      triggerHaptic(8);
+      reportYear += delta;
+      syncReportControlsUI();
+      renderReport();
+    }
+
+    function resetReportToCurrentYear() {
+      triggerHaptic(8);
+      reportYear = new Date().getFullYear();
+      syncReportControlsUI();
+      renderReport();
+    }
+
+    function openMonthFromYear(year, monthIndex) {
+      triggerHaptic(10);
+      reportMode = "month";
+      reportYear = year;
+      reportMonth = monthIndex;
+      syncReportControlsUI();
+      renderReport();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function onCustomRangeChange() {
+      reportFromDate = document.getElementById("reportFromDate").value || "";
+      reportToDate = document.getElementById("reportToDate").value || "";
+      reportPreset = "";
+      syncReportControlsUI();
+      renderReport();
+    }
+
+    function applyCustomPreset(preset) {
+      triggerHaptic(8);
+      const now = new Date();
+      let fromDt = new Date(now);
+      let toDt = new Date(now);
+
+      if (preset === "7d") {
+        fromDt.setDate(now.getDate() - 6);
+      } else if (preset === "30d") {
+        fromDt.setDate(now.getDate() - 29);
+      } else if (preset === "thisMonth") {
+        fromDt = new Date(now.getFullYear(), now.getMonth(), 1);
+      } else if (preset === "lastMonth") {
+        fromDt = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        toDt = new Date(now.getFullYear(), now.getMonth(), 0);
+      } else if (preset === "thisYear") {
+        fromDt = new Date(now.getFullYear(), 0, 1);
+      }
+
+      reportFromDate = getLocalDateStr(fromDt);
+      reportToDate = getLocalDateStr(toDt);
+      reportPreset = preset;
+      syncReportControlsUI();
+      renderReport();
+    }
+
+    function setReportBreakdownType(btype) {
+      reportBreakdownType = btype;
+      document.querySelectorAll("#reportBreakdownSeg .mini-seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.btype === btype);
+      });
+      renderReport();
+    }
+
+    function setReportTypeFilter(filter) {
+      reportTypeFilter = filter;
+      document.querySelectorAll("#reportTypeChips .filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.rfilter === filter);
+      });
+      renderReport();
+    }
+
+    function syncReportControlsUI() {
+      document.querySelectorAll("#reportModeSegmented .seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === reportMode);
+      });
+
+      document.getElementById("reportMonthBar").classList.toggle("hidden", reportMode !== "month");
+      document.getElementById("reportYearBar").classList.toggle("hidden", reportMode !== "year");
+      document.getElementById("reportCustomBar").classList.toggle("hidden", reportMode !== "custom");
+
+      const now = new Date();
+      const monthDt = new Date(reportYear, reportMonth, 1);
+      document.getElementById("reportMonthLabel").textContent = monthDt.toLocaleDateString("en-IN", {
+        month: "long",
+        year: "numeric"
+      });
+      const monthPicker = document.getElementById("reportMonthPicker");
+      if (monthPicker) {
+        monthPicker.value = `${reportYear}-${String(reportMonth + 1).padStart(2, "0")}`;
+      }
+      const isCurMonth = reportYear === now.getFullYear() && reportMonth === now.getMonth();
+      document.getElementById("reportMonthTodayBtn").classList.toggle("hidden", isCurMonth);
+
+      document.getElementById("reportYearLabel").textContent = String(reportYear);
+      document.getElementById("reportYearTodayBtn").classList.toggle("hidden", reportYear === now.getFullYear());
+
+      const fromEl = document.getElementById("reportFromDate");
+      const toEl = document.getElementById("reportToDate");
+      if (fromEl && fromEl.value !== reportFromDate) fromEl.value = reportFromDate;
+      if (toEl && toEl.value !== reportToDate) toEl.value = reportToDate;
+
+      document.querySelectorAll("#customPresetRow .preset-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === reportPreset);
+      });
+    }
+
+    function getReportFilteredEntries() {
+      const noteEl = document.getElementById("customRangeNote");
+      if (noteEl) noteEl.classList.add("hidden");
+
+      if (reportMode === "all") {
+        return {
+          list: sortEntries(entries),
+          title: "All Time Summary"
+        };
+      }
+
+      if (reportMode === "month") {
+        const prefix = `${reportYear}-${String(reportMonth + 1).padStart(2, "0")}`;
+        const label = new Date(reportYear, reportMonth, 1).toLocaleDateString("en-IN", {
+          month: "long",
+          year: "numeric"
+        });
+        return {
+          list: sortEntries(entries.filter(e => typeof e.date === "string" && e.date.startsWith(prefix))),
+          title: label
+        };
+      }
+
+      if (reportMode === "year") {
+        const prefix = `${reportYear}-`;
+        return {
+          list: sortEntries(entries.filter(e => typeof e.date === "string" && e.date.startsWith(prefix))),
+          title: `Year ${reportYear}`
+        };
+      }
+
+      // Custom date-to-date
+      let start = reportFromDate || "";
+      let end = reportToDate || "";
+      if (start && end && start > end) {
+        [start, end] = [end, start];
+        if (noteEl) {
+          noteEl.textContent = `Showing ${formatShortDate(start)} to ${formatShortDate(end)}`;
+          noteEl.classList.remove("hidden");
+        }
+      }
+
+      const filtered = entries.filter(e => {
+        const d = e.date || "";
+        if (!d) return false;
+        if (start && d < start) return false;
+        if (end && d > end) return false;
+        return true;
+      });
+
+      let title = "Custom Range";
+      if (start && end) title = `${formatShortDate(start)} – ${formatShortDate(end)}`;
+      else if (start) title = `From ${formatShortDate(start)}`;
+      else if (end) title = `Up to ${formatShortDate(end)}`;
+
+      return {
+        list: sortEntries(filtered),
+        title
+      };
+    }
+
+    function renderReport() {
+      syncReportControlsUI();
+      const { list, title } = getReportFilteredEntries();
+
+      let totalIncome = 0;
+      let totalExpense = 0;
+      let totalLent = 0;
+      let totalBorrowed = 0;
+
+      for (const e of list) {
+        const amt = Number(e.amount) || 0;
+        if (e.type === "income") totalIncome += amt;
+        else if (e.type === "expense") totalExpense += amt;
+        else if (e.type === "lent") totalLent += amt;
+        else if (e.type === "borrowed") totalBorrowed += amt;
+      }
+
+      totalIncome = round2(totalIncome);
+      totalExpense = round2(totalExpense);
+      totalLent = round2(totalLent);
+      totalBorrowed = round2(totalBorrowed);
+      const net = round2(totalIncome - totalExpense);
+
+      document.getElementById("reportSummaryTitle").textContent = title;
+      document.getElementById("reportEntryCount").textContent = `${list.length} ${list.length === 1 ? "entry" : "entries"}`;
+      document.getElementById("reportIncome").textContent = formatINR(totalIncome);
+      document.getElementById("reportExpense").textContent = formatINR(totalExpense);
+      document.getElementById("reportLent").textContent = formatINR(totalLent);
+      document.getElementById("reportBorrowed").textContent = formatINR(totalBorrowed);
+
+      const netEl = document.getElementById("reportNetVal");
+      netEl.classList.remove("pos", "neg");
+      if (net > 0) {
+        netEl.textContent = "+" + formatINR(net);
+        netEl.classList.add("pos");
+      } else if (net < 0) {
+        netEl.textContent = formatINR(net);
+        netEl.classList.add("neg");
+      } else {
+        netEl.textContent = "₹0";
+      }
+
+      const subEl = document.getElementById("reportNetSub");
+      if (totalIncome > 0 && totalExpense >= 0) {
+        const rate = Math.round(((totalIncome - totalExpense) / totalIncome) * 100);
+        if (rate >= 0) {
+          subEl.textContent = `You saved ${rate}% of your income in this period`;
+        } else {
+          subEl.textContent = `Spent ${Math.abs(rate)}% more than income in this period`;
+        }
+      } else if (totalExpense > 0) {
+        subEl.textContent = "Only expenses recorded in this period";
+      } else if (list.length > 0) {
+        subEl.textContent = "Only loan records in this period";
+      } else {
+        subEl.textContent = "No entries recorded in this period";
+      }
+
+      // Income vs Expense Ratio Bar
+      const ratioWrap = document.getElementById("reportRatioWrap");
+      const flowTotal = totalIncome + totalExpense;
+      if (flowTotal > 0) {
+        ratioWrap.classList.remove("hidden");
+        const inPct = Math.round((totalIncome / flowTotal) * 100);
+        const exPct = 100 - inPct;
+        document.getElementById("reportRatioIn").style.width = `${inPct}%`;
+        document.getElementById("reportRatioEx").style.width = `${exPct}%`;
+        document.getElementById("reportRatioInLbl").textContent = `Income ${inPct}%`;
+        document.getElementById("reportRatioExLbl").textContent = `Expense ${exPct}%`;
+      } else {
+        ratioWrap.classList.add("hidden");
+      }
+
+      // Year Month-by-Month Breakdown
+      const ymSection = document.getElementById("reportYearMonthsSection");
+      const ymListEl = document.getElementById("reportYearMonthsList");
+      if (reportMode === "year") {
+        ymSection.classList.remove("hidden");
+        const monthBuckets = Array.from({ length: 12 }, (_, idx) => ({
+          idx,
+          income: 0,
+          expense: 0,
+          count: 0
+        }));
+
+        for (const e of list) {
+          const parts = (e.date || "").split("-");
+          const m = parseInt(parts[1], 10) - 1;
+          if (m >= 0 && m < 12) {
+            monthBuckets[m].count++;
+            if (e.type === "income") monthBuckets[m].income += Number(e.amount) || 0;
+            else if (e.type === "expense") monthBuckets[m].expense += Number(e.amount) || 0;
+          }
+        }
+
+        const activeMonths = monthBuckets.filter(b => b.count > 0).reverse();
+        if (activeMonths.length === 0) {
+          ymListEl.innerHTML = `
+            <div class="empty-state" style="padding:26px 16px; margin-bottom:16px;">
+              <div class="empty-sub">No monthly data recorded in ${reportYear}.</div>
+            </div>
+          `;
+        } else {
+          ymListEl.innerHTML = `
+            <div class="ios-group">
+              ${activeMonths.map(b => {
+                const mName = new Date(reportYear, b.idx, 1).toLocaleDateString("en-IN", { month: "long" });
+                const mNet = round2(b.income - b.expense);
+                const netColor = mNet > 0 ? "var(--green)" : (mNet < 0 ? "var(--red)" : "var(--text-secondary)");
+                const netStr = mNet > 0 ? `+${formatINR(mNet)}` : formatINR(mNet);
+                return `
+                  <div class="year-month-row" onclick="openMonthFromYear(${reportYear}, ${b.idx})">
+                    <div class="ym-left">
+                      <div class="ym-name">${escapeHtml(mName)}</div>
+                      <div class="ym-sub num">
+                        <span style="color:var(--green);">In: ${formatINR(round2(b.income))}</span>
+                        <span style="color:var(--red);">Ex: ${formatINR(round2(b.expense))}</span>
+                      </div>
+                    </div>
+                    <div class="ym-right">
+                      <span class="ym-net num" style="color:${netColor};">${netStr}</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(235,235,245,0.35)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+      } else {
+        ymSection.classList.add("hidden");
+      }
+
+      // Category / Source Breakdown
+      const bTitle = document.getElementById("reportBreakdownTitle");
+      bTitle.textContent = reportBreakdownType === "income" ? "Income by Source" : "Expense by Category";
+      const bEntries = list.filter(e => e.type === reportBreakdownType);
+      const bTotal = bEntries.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+      const bContainer = document.getElementById("reportBreakdownList");
+
+      if (bEntries.length === 0 || bTotal <= 0) {
+        bContainer.innerHTML = `
+          <div style="text-align:center; padding:18px 8px; color:var(--text-secondary); font-size:13px;">
+            No ${reportBreakdownType} entries in this period.
+          </div>
+        `;
+      } else {
+        const map = new Map();
+        for (const e of bEntries) {
+          const key = (e.category || (reportBreakdownType === "income" ? "Income" : "Other")).trim();
+          const prev = map.get(key) || { amount: 0, count: 0 };
+          prev.amount += Number(e.amount) || 0;
+          prev.count += 1;
+          map.set(key, prev);
+        }
+
+        const sortedCats = [...map.entries()].sort((a, b) => b[1].amount - a[1].amount);
+        bContainer.innerHTML = sortedCats.map(([cat, info], idx) => {
+          const pct = Math.max(1, Math.round((info.amount / bTotal) * 100));
+          const color = reportBreakdownType === "income"
+            ? (idx === 0 ? "var(--green)" : REPORT_BAR_COLORS[(idx + 2) % REPORT_BAR_COLORS.length])
+            : REPORT_BAR_COLORS[idx % REPORT_BAR_COLORS.length];
+          return `
+            <div class="cat-bar-row">
+              <div class="cat-bar-top">
+                <div class="cat-bar-name">
+                  <span>${escapeHtml(cat)}</span>
+                  <span class="cat-bar-count">(${info.count})</span>
+                </div>
+                <div class="cat-bar-val num">
+                  ${formatINR(round2(info.amount))}<span class="cat-bar-pct">${pct}%</span>
+                </div>
+              </div>
+              <div class="cat-bar-track">
+                <div class="cat-bar-fill" style="width:${pct}%; background:${color};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Filtered Entries List for Selected Period
+      const shownList = reportTypeFilter === "all"
+        ? list
+        : list.filter(e => e.type === reportTypeFilter);
+
+      document.getElementById("reportListSub").textContent = `${shownList.length} shown`;
+      const listContainer = document.getElementById("reportEntriesList");
+
+      if (shownList.length === 0) {
+        listContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div class="empty-title">No Entries in Period</div>
+            <div class="empty-sub">Select another month, year, or date range to inspect.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const groups = new Map();
+      for (const item of shownList) {
+        const key = item.date || "Unknown";
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(item);
+      }
+
+      let rowsHtml = "";
+      for (const [dateKey, items] of groups.entries()) {
+        rowsHtml += `
+          <div class="date-group-label">
+            <span>${escapeHtml(formatDateLabel(dateKey))}</span>
+            <span>${items.length} ${items.length === 1 ? "entry" : "entries"}</span>
+          </div>
+          <div class="ios-group">
+            ${items.map(e => buildTxRowHtml(e, false)).join("")}
+          </div>
+        `;
+      }
+      listContainer.innerHTML = rowsHtml;
+    }
+
     function renderAll() {
       renderOverview();
       renderTransactions();
       renderLoans();
+      renderReport();
     }
 
     // =========================================================================
@@ -3688,8 +4823,14 @@
         btn.classList.toggle("active", btn.dataset.tab === tab);
       });
 
-      const titles = { overview: "Wallet", transactions: "Transactions", loans: "Loans" };
+      const titles = {
+        overview: "Wallet",
+        transactions: "Transactions",
+        loans: "Loans",
+        report: "Reports"
+      };
       document.getElementById("headerTitle").textContent = titles[tab] || "Wallet";
+      if (tab === "report") renderReport();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
